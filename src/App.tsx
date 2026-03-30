@@ -344,15 +344,15 @@ function Format() {
           viewport={{ once: true }}
           className="max-w-xl mx-auto bg-milky rounded-3xl p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white"
         >
-          <div className="flex justify-between items-end mb-8 pb-8 border-b border-graphite/10">
+          <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-8 pb-8 border-b border-graphite/10">
             <div>
               <h3 className="text-2xl font-serif mb-2">{t('format.card.title')}</h3>
               <div className="text-graphite/60 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-sage" /> {t('format.card.online')}
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-3xl font-light text-graphite">{t('format.card.price')}</div>
+            <div className="text-left md:text-right">
+              <div className="text-2xl md:text-3xl font-light text-graphite">{t('format.card.price')}</div>
               <div className="text-sm text-graphite/50 mt-1">{t('format.card.time')}</div>
             </div>
           </div>
@@ -427,6 +427,23 @@ function FAQ() {
 
 function Contact() {
   const { t } = useLanguage();
+  const [name, setName] = useState('');
+  const [method, setMethod] = useState('');
+  const [desc, setDesc] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!name || !method) return;
+
+    const phone = '995557448161';
+    const text = `Здравствуйте! Меня зовут ${name}.
+Удобный способ связи: ${method}.
+Моя ситуация: ${desc}`;
+    
+    const encodedText = encodeURIComponent(text);
+    window.open(`https://wa.me/${phone}?text=${encodedText}`, '_blank');
+  };
 
   return (
     <section id="contact" className="py-24 md:py-32 bg-deepblue text-milky relative overflow-hidden">
@@ -466,20 +483,43 @@ function Contact() {
           
           <div className="bg-white/5 p-8 md:p-12 rounded-3xl border border-white/10 backdrop-blur-sm">
             <h3 className="text-2xl font-serif mb-8">{t('contact.form.title')}</h3>
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label className="block text-sm font-light text-milky/60 mb-2">{t('contact.form.name')}</label>
-                <input type="text" className="w-full bg-transparent border-b border-milky/20 py-3 text-milky focus:outline-none focus:border-sage transition-colors" placeholder={t('contact.form.name.ph')} />
+                <input 
+                  type="text" 
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-transparent border-b border-milky/20 py-3 text-milky focus:outline-none focus:border-sage transition-colors" 
+                  placeholder={t('contact.form.name.ph')} 
+                />
               </div>
               <div>
                 <label className="block text-sm font-light text-milky/60 mb-2">{t('contact.form.method')}</label>
-                <input type="text" className="w-full bg-transparent border-b border-milky/20 py-3 text-milky focus:outline-none focus:border-sage transition-colors" placeholder={t('contact.form.method.ph')} />
+                <input 
+                  type="text" 
+                  required
+                  value={method}
+                  onChange={(e) => setMethod(e.target.value)}
+                  className="w-full bg-transparent border-b border-milky/20 py-3 text-milky focus:outline-none focus:border-sage transition-colors" 
+                  placeholder={t('contact.form.method.ph')} 
+                />
               </div>
               <div>
                 <label className="block text-sm font-light text-milky/60 mb-2">{t('contact.form.desc')}</label>
-                <textarea rows={3} className="w-full bg-transparent border-b border-milky/20 py-3 text-milky focus:outline-none focus:border-sage transition-colors resize-none" placeholder={t('contact.form.desc.ph')} />
+                <textarea 
+                  rows={3} 
+                  value={desc}
+                  onChange={(e) => setDesc(e.target.value)}
+                  className="w-full bg-transparent border-b border-milky/20 py-3 text-milky focus:outline-none focus:border-sage transition-colors resize-none" 
+                  placeholder={t('contact.form.desc.ph')} 
+                />
               </div>
-              <button className="w-full py-4 bg-milky text-deepblue rounded-full hover:bg-sage-light transition-colors text-sm uppercase tracking-wider font-medium mt-4">
+              <button 
+                type="submit"
+                className="w-full py-4 bg-milky text-deepblue rounded-full hover:bg-sage-light transition-colors text-sm uppercase tracking-wider font-medium mt-4"
+              >
                 {t('contact.form.btn')}
               </button>
               <p className="text-xs text-milky/40 font-light text-center mt-4">
