@@ -357,6 +357,10 @@ function Format() {
             </div>
           </div>
           
+          <div className="text-sm text-graphite/60 font-light mb-4">
+            {t('format.card.payment')}
+          </div>
+          
           <div className="text-sm text-graphite/60 font-light mb-8 bg-sage-light/30 p-4 rounded-xl">
             {t('format.card.note')}
           </div>

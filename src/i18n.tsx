@@ -68,6 +68,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'format.card.online': 'Онлайн',
     'format.card.price': '3000 ₽ / 100 ₾ / 35 $',
     'format.card.time': '50–60 минут',
+    'format.card.payment': 'Оплата: Bank of Georgia / Crypto USDT / PayPal / KoronaPay / Сбербанк',
     'format.card.note': '* Перенос или отмена консультации возможны не позднее чем за 24 часа до начала.',
     'format.btn': 'Записаться на сессию',
 
@@ -169,6 +170,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'format.card.online': 'ონლაინ',
     'format.card.price': '100 ₾ / 3000 ₽ / 35 $',
     'format.card.time': '50–60 წუთი',
+    'format.card.payment': 'გადახდა: Bank of Georgia / Crypto USDT / PayPal / KoronaPay / Сбербанк',
     'format.card.note': '* კონსულტაციის გადატანა ან გაუქმება შესაძლებელია დაწყებამდე არაუგვიანეს 24 საათისა.',
     'format.btn': 'სესიაზე ჩაწერა',
 
